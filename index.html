@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Adventure Architect — design, plan and manage your perfect journey."><title>Adventure Architect | Design Your Dream Trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="auth.js" defer></script>
+</head>
+<body class="landing-page">
+  <header class="landing-header">
+    <a class="brand landing-brand" href="index.html" aria-label="Adventure Architect home"><svg viewBox="0 0 64 76" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd178"/><stop offset="1" stop-color="#e2672d"/></linearGradient></defs><path d="M32 1C14 1 4 15 7 32c3 17 15 30 25 42 10-12 23-25 25-42C60 15 50 1 32 1Z" fill="url(#lg)"/><path d="M7 49 22 39l8 7 9-14 18 17v18H7Z" fill="#512113"/><path d="m6 23 19 6 27-12 6 5-28 17-6-6-12 2Z" fill="#512113"/></svg><span><strong>ADVENTURE</strong><small>ARCHITECTS</small></span></a>
+    <button class="landing-menu" type="button" aria-label="Toggle navigation">☰</button>
+    <nav class="landing-nav" aria-label="Landing navigation"><a class="active" href="#home">Home</a><a href="#features">Trips</a><a href="#story">About</a><a href="#contact">Contact</a><a class="landing-login-link" href="#loginCard">Login</a></nav>
+  </header>
+  <main class="landing-hero" id="home">
+    <div class="landing-overlay"></div>
+    <section class="landing-copy"><p class="eyebrow">Journeys, beautifully designed</p><h1>Design Your<br><span>Dream Trip</span></h1><p>Plan, budget and build your<br>perfect adventure</p><a href="#loginCard">Begin your journey <span>→</span></a></section>
+    <section class="landing-login-card" id="loginCard" aria-labelledby="loginTitle"><p class="eyebrow">Your journey continues</p><h2 id="loginTitle">Welcome Back!</h2><p>Login to continue your adventure</p>
+      <form id="landingLoginForm"><label for="landingEmail">Email address</label><div class="landing-control"><span>✉</span><input id="landingEmail" type="email" placeholder="Email Address" autocomplete="email" required></div><label for="landingPassword">Password</label><div class="landing-control"><span>◇</span><input id="landingPassword" type="password" placeholder="Password" autocomplete="current-password" minlength="6" required><button class="landing-eye" type="button" aria-label="Show password">◉</button></div><div class="landing-options"><label><input type="checkbox"> Remember me</label><a href="#contact">Forgot Password?</a></div><button class="primary-button landing-submit" type="submit">Login <span>→</span></button></form>
+      <div class="landing-divider">or</div><button class="landing-create" id="createAccount" type="button">♙ &nbsp; Create New Account</button><p class="landing-status" role="status"></p><p class="landing-signature">Build it. Plan it. Live it.</p>
+    </section>
+    <section class="landing-features" id="features"><a href="#loginCard"><span>⌖</span><div><strong>Discover</strong><small>Top Destinations</small></div></a><a href="#loginCard"><span>▦</span><div><strong>Plan</strong><small>Custom Itineraries</small></div></a><a href="#loginCard"><span>▱</span><div><strong>Manage</strong><small>Budget &amp; Tasks</small></div></a></section>
+    <span id="story" class="landing-anchor"></span><span id="contact" class="landing-anchor"></span>
+  </main>
+</body>
+</html>

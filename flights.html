@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventure Architect — Premium Flight Search</title>
+  <meta name="description" content="Compare premium flights, flexible fares and curated travel upgrades with Adventure Architect.">
+  <meta name="theme-color" content="#fff8f1">
+  <meta property="og:title" content="Adventure Architect">
+  <meta property="og:description" content="Find your perfect flight with confidence.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to flight results</a>
+  <header class="site-header" id="header">
+    <a class="brand" href="dashboard.html" aria-label="Adventure Architect dashboard">
+      <svg viewBox="0 0 64 76" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd178"/><stop offset="1" stop-color="#e2672d"/></linearGradient></defs><path d="M32 1C14 1 4 15 7 32c3 17 15 30 25 42 10-12 23-25 25-42C60 15 50 1 32 1Z" fill="url(#g)"/><path d="M7 49 22 39l8 7 9-14 18 17v18H7Z" fill="#512113"/><path d="m6 23 19 6 27-12 6 5-28 17-6-6-12 2Z" fill="#512113"/></svg>
+      <span><strong>ADVENTURE</strong><small>ARCHITECT</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#top">Home</a><a class="active" href="#search">Flights</a><a href="#popular">Hotels</a><a href="#popular">Airbnb</a><a href="#popular">Villas</a><a href="#popular">Buses</a><a href="#popular">Trains</a><a href="#popular">Cruise</a></nav>
+    <div class="header-actions"><button class="back-button" type="button" aria-label="Go back">← <span>Back</span></button><button class="icon-button" aria-label="View wishlist">♡</button><button class="theme-toggle" aria-label="Switch to dark mode"><span>☼</span></button><div class="profile-wrap"><button class="profile" type="button" aria-label="Open profile menu" aria-expanded="false"><span class="avatar">AA</span><strong>Explorer</strong><span>⌄</span></button><div class="profile-menu" aria-label="Profile menu"><a href="#top">Profile</a><a href="#results">My Bookings</a><button type="button" data-action="logout">Log out</button></div></div></div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+      <div class="hero-copy"><p class="eyebrow">Fly beyond ordinary</p><h1 id="hero-title">Find Your Perfect Flight</h1><p>Search thousands of flights worldwide and<br>book the best deals with confidence.</p><div class="hero-proof"><span>★ 4.9 traveler rating</span><span>12M+ fares compared</span></div></div>
+      <span class="flying-plane" aria-hidden="true">✈</span>
+    </section>
+
+    <section class="search-shell" id="search" aria-label="Flight search">
+      <div class="trip-tabs" role="tablist" aria-label="Trip type"><button class="active" data-trip="One Way" role="tab" aria-selected="true">✈ One Way</button><button data-trip="Round Trip" role="tab" aria-selected="false">↻ Round Trip</button><button data-trip="Multi City" role="tab" aria-selected="false">♧ Multi City</button></div>
+      <form class="flight-search" id="flightSearch" novalidate>
+        <div class="airport-field"><label for="fromInput">From</label><div class="field-control"><span>↗</span><input id="fromInput" value="Mumbai (BOM)" autocomplete="off" aria-autocomplete="list" aria-controls="fromSuggestions" required></div><small>Chhatrapati Shivaji Airport</small><div class="suggestions" id="fromSuggestions" role="listbox"></div></div>
+        <button class="swap" type="button" aria-label="Swap departure and destination">⇄</button>
+        <div class="airport-field"><label for="toInput">To</label><div class="field-control"><span>⌖</span><input id="toInput" value="London (LHR)" autocomplete="off" aria-autocomplete="list" aria-controls="toSuggestions" required></div><small>Heathrow Airport</small><div class="suggestions" id="toSuggestions" role="listbox"></div></div>
+        <button class="date-field" type="button" data-date="departure" aria-haspopup="dialog"><span>□</span><span><small>Departure</small><strong id="departureValue">20 May, 2026</strong><em>Best fare available</em></span></button>
+        <button class="date-field" type="button" data-date="return" aria-haspopup="dialog"><span>□</span><span><small>Return</small><strong id="returnValue">Add return date</strong><em>Save with round trip</em></span></button>
+        <button class="travelers-field" type="button" aria-haspopup="dialog" aria-expanded="false"><span>♙</span><span><small>Travelers &amp; Class</small><strong>1 Traveler</strong><em>Economy</em></span><b>⌄</b></button>
+        <button class="primary-button search-button" type="submit">Search Flights <span>→</span></button>
+      </form>
+      <div class="calendar" id="calendar" role="dialog" aria-modal="false" aria-label="Choose a flight date"><div class="calendar-head"><button type="button" aria-label="Previous month">‹</button><strong>May 2026</strong><button type="button" aria-label="Next month">›</button></div><div class="calendar-week"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend"><span><i class="fare-dot"></i> Lowest fare</span><span><i class="weekend-dot"></i> Weekend</span><span>✦ Holiday</span></div></div>
+      <div class="traveler-popover"><strong>Travelers</strong><div><span>Adults<small>12+ years</small></span><button class="stepper" data-step="-1">−</button><b id="travelerCount">1</b><button class="stepper" data-step="1">+</button></div><label>Cabin class<select id="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option></select></label></div>
+      <div class="filters" aria-label="Filter flights"><strong>Filters:</strong><button data-filter="price">Price <span>₹ 0 – ₹ 80,000</span></button><button data-filter="stops">Stops <span>All Stops</span></button><button data-filter="airline">Airlines <span>All Airlines</span></button><button data-filter="departure">Departure Time <span>Any Time</span></button><button data-filter="arrival">Arrival Time <span>Any Time</span></button><button data-filter="duration">Duration <span>Any Duration</span></button><button class="more-filter">More Filters <span>☷</span></button><label>Sort by<select id="sortTop"><option value="recommended">Recommended</option><option value="price">Cheapest</option><option value="duration">Fastest</option></select></label></div>
+    </section>
+
+    <section class="results-section" id="results">
+      <div class="results-heading"><div><span class="live-dot"></span><h2><span id="resultCount">125</span> Flights Found</h2><p>BOM → LHR &nbsp;·&nbsp; 20 May &nbsp;·&nbsp; 1 Traveler &nbsp;·&nbsp; Economy</p></div><p>Prices are per person</p></div>
+      <div class="results-layout">
+        <div><div class="flight-list" id="flightList" aria-live="polite"></div>
+          <section class="upgrade-banner reveal"><div><span>Premium Economy</span><h2>Fly in comfort, arrive inspired.</h2><p>Extra legroom, priority boarding, elevated dining and a quieter cabin.</p><button class="light-button" data-toast="Premium Economy options are now highlighted.">Upgrade your journey</button></div></section>
+        </div>
+        <aside class="sidebar">
+          <section class="fare-summary"><div class="summary-title"><span>▤</span><div><small>Your selected journey</small><h2>Fare Summary</h2></div></div><p class="summary-route">BOM <span>→</span> LHR · 1 traveler</p><dl><div><dt>Base Fare</dt><dd id="baseFare">₹ 44,344</dd></div><div><dt>Taxes</dt><dd>₹ 7,186</dd></div><div><dt>Seats</dt><dd>Included</dd></div><div><dt>Meals</dt><dd>Included</dd></div><div><dt>Coupon</dt><dd class="positive">− ₹ 1,200</dd></div><div><dt>Convenience Fee</dt><dd>₹ 799</dd></div><div><dt>Insurance</dt><dd>₹ 499</dd></div></dl><div class="summary-total"><span>Grand Total<small>including taxes</small></span><strong id="grandTotal">₹ 51,628</strong></div><p class="savings">You save ₹ 4,256 on this booking</p><button class="primary-button ripple" data-toast="Passenger details opened in this demo.">Proceed to Passenger Details <span>→</span></button><small class="secure-note">🔒 Secure checkout · No hidden fees</small></section>
+          <section class="offer-card"><span>Members save more</span><h3>Up to 20% off<br>selected flights</h3><button data-toast="Your member offer has been applied.">Unlock offer</button></section>
+          <section class="assurance"><div><span>◇</span><p><strong>Best Price Guarantee</strong>We match lower fares</p></div><div><span>♧</span><p><strong>24/7 Human Support</strong>Real help, anytime</p></div><div><span>♢</span><p><strong>Secure Booking</strong>Protected payments</p></div></section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="extras-section" aria-label="Travel extras">
+      <div class="section-heading"><p class="eyebrow">Elevate the journey</p><h2>Thoughtful extras, beautifully simple.</h2></div>
+      <div class="extra-grid"><article class="extra-card reveal"><span>♢</span><h3>Travel Insurance</h3><p>Protection for cancellations, medical needs and lost baggage.</p><a href="#">Explore cover →</a></article><article class="extra-card reveal"><span>◌</span><h3>Airport Lounge Access</h3><p>Relax, dine and reset before departure at 1,300+ lounges.</p><a href="#">View lounges →</a></article><article class="extra-card reveal"><span>▧</span><h3>Visa Assistance</h3><p>Clear requirements and expert help, all in one calm workflow.</p><a href="#">Check requirements →</a></article></div>
+    </section>
+
+    <section class="tips-section reveal"><div><p class="eyebrow">The Architect’s Edit</p><h2>Three ways to travel smarter</h2></div><ol><li><strong>01</strong><span><b>Book Tuesday mornings</b>Fares often refresh overnight.</span></li><li><strong>02</strong><span><b>Compare nearby airports</b>A short train ride can unlock savings.</span></li><li><strong>03</strong><span><b>Leave room for wonder</b>The best itineraries still breathe.</span></li></ol></section>
+
+    <section class="popular-section" id="popular"><div class="section-heading"><p class="eyebrow">Trending now</p><h2>Popular destinations</h2></div><div class="destination-grid"><article><img loading="lazy" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" alt="Eiffel Tower in Paris"><span>Paris <small>from ₹ 42,800</small></span></article><article><img loading="lazy" src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=900&q=80" alt="Dubai skyline"><span>Dubai <small>from ₹ 18,400</small></span></article><article><img loading="lazy" src="https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=900&q=80" alt="New York city street"><span>New York <small>from ₹ 58,900</small></span></article></div></section>
+
+    <section class="faq-section" id="faq"><div class="section-heading"><p class="eyebrow">Good to know</p><h2>Frequently asked questions</h2></div><div class="faq-list"><details><summary>Can I hold a fare before paying?<span>+</span></summary><p>Selected fares can be held for up to 24 hours. Eligible flights show a “Hold fare” option before checkout.</p></details><details><summary>What does refundable mean?<span>+</span></summary><p>Refundable fares can be cancelled under the airline’s stated rules. We surface every condition before you choose.</p></details><details><summary>How are emissions calculated?<span>+</span></summary><p>Our demo compares aircraft type, distance and cabin class against the route average.</p></details></div></section>
+
+    <section class="newsletter"><div><p class="eyebrow">Private dispatch</p><h2>Travel beautifully.<br>We’ll send the good stuff.</h2></div><form id="newsletterForm"><label for="newsletterEmail">Email address</label><div><input id="newsletterEmail" type="email" placeholder="explorer@example.com" required><button class="primary-button" type="submit">Join the list →</button></div><small>No clutter. Just rare fares and remarkable places.</small></form></section>
+  </main>
+
+  <footer><div class="footer-top"><a class="brand footer-brand" href="#top"><span><strong>ADVENTURE</strong><small>ARCHITECT</small></span></a><p>Plan boldly. Travel beautifully.</p><div class="socials"><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">𝕏</a></div></div><div class="footer-links"><div><h3>Company</h3><a href="#">About</a><a href="#">Blogs</a><a href="#">Careers</a></div><div><h3>Legal</h3><a href="#">Terms</a><a href="#">Privacy</a></div><div><h3>Support</h3><a href="#faq">FAQ</a><a href="mailto:hello@example.com">Contact</a></div></div><div class="footer-bottom"><span>© 2026 Adventure Architect</span><span>Made for the beautifully curious.</span></div></footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
